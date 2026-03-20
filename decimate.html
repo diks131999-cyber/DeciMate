@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DeciMate</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #121212;
+    color: white;
+    text-align: center;
+}
+.hidden { display: none; }
+
+.box {
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    width: 350px;
+    margin: 20px auto;
+}
+
+button, select, input {
+    margin: 8px;
+    padding: 10px;
+    width: 90%;
+}
+
+button {
+    background: #00ff88;
+    border: none;
+    cursor: pointer;
+}
+
+.slider {
+    max-height: 120px;
+    overflow-y: auto;
+    background: #2a2a2a;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* Spinner */
+.spinner {
+    border: 6px solid #333;
+    border-top: 6px solid #00ff88;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    margin: 20px auto;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* Image hover */
+img {
+    margin: 10px;
+    transition: transform 0.3s;
+}
+img:hover {
+    transform: scale(1.2);
+}
+</style>
+
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+    <!-- App Icon -->
+    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" width="80">
+
+    <h1>DeciMate</h1>
+    <p>Your smart companion for quick decisions 🚀</p>
+
+    <!-- Feature Icons -->
+    <div>
+        <img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png" width="70">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" width="70">
+        <img src="https://cdn-icons-png.flaticon.com/512/833/833314.png" width="70">
+        <img src="https://cdn-icons-png.flaticon.com/512/2921/2921822.png" width="70">
+    </div>
+
+    <p style="color:#aaa;">
+        Food • Movies • Outfits • Study • Smart Decisions
+    </p>
+
+    <button onclick="show('customize')">Start</button>
+</div>
+
+<!-- CUSTOMIZE -->
+<div id="customize" class="hidden box">
+    <h2>Customize</h2>
+    <select id="color">
+        <option>Black</option>
+        <option>White</option>
+        <option>Blue</option>
+    </select>
+
+    <select id="style">
+        <option>Casual</option>
+        <option>Formal</option>
+    </select>
+
+    <button onclick="show('options')">Continue</button>
+</div>
+
+<!-- OPTIONS -->
+<div id="options" class="hidden box">
+    <h2>Choose Category</h2>
+
+    <button onclick="show('food')">Food 🍔</button>
+    <button onclick="show('movie')">Movie 🎬</button>
+    <button onclick="show('clothes')">Clothes 👕</button>
+    <button onclick="show('study')">Study 📚</button>
+    <button onclick="show('complicated')">Complicated 🤯</button>
+</div>
+
+<!-- FOOD -->
+<div id="food" class="hidden box">
+    <h3>Food</h3>
+    <select id="foodMood">
+        <option>Happy</option>
+        <option>Sad</option>
+    </select>
+    <button onclick="foodDecision()">Suggest</button>
+    <h4 id="foodResult"></h4>
+    <button onclick="show('rating')">Next ➡</button>
+    <div class="slider" id="foodHistory"></div>
+</div>
+
+<!-- MOVIE -->
+<div id="movie" class="hidden box">
+    <h3>Movie</h3>
+    <select id="movieMood">
+        <option>Happy</option>
+        <option>Sad</option>
+    </select>
+    <button onclick="movieDecision()">Suggest</button>
+    <h4 id="movieResult"></h4>
+    <button onclick="show('rating')">Next ➡</button>
+    <div class="slider" id="movieHistory"></div>
+</div>
+
+<!-- CLOTHES -->
+<div id="clothes" class="hidden box">
+    <h3>Clothes</h3>
+
+    <select id="clothMood">
+        <option>Happy</option>
+        <option>Sad</option>
+    </select>
+
+    <select id="weather">
+        <option>Hot</option>
+        <option>Cold</option>
+        <option>Rainy</option>
+    </select>
+
+    <button onclick="clothesDecision()">Suggest</button>
+    <h4 id="clothesResult"></h4>
+    <button onclick="show('rating')">Next ➡</button>
+    <div class="slider" id="clothesHistory"></div>
+</div>
+
+<!-- STUDY -->
+<div id="study" class="hidden box">
+    <h3>Study Planner</h3>
+
+    <input id="subjects" placeholder="Math, Physics, Chem">
+    <input id="hours" type="number" placeholder="Hours">
+
+    <button onclick="study()">Generate</button>
+    <h4 id="studyResult"></h4>
+    <button onclick="show('rating')">Next ➡</button>
+    <div class="slider" id="studyHistory"></div>
+</div>
+
+<!-- COMPLICATED -->
+<div id="complicated" class="hidden box">
+    <h3>Auto Mode 🤯</h3>
+
+    <div id="spinnerArea"></div>
+    <button onclick="spin()">Spin</button>
+
+    <h4 id="spinResult"></h4>
+    <button onclick="show('rating')">Next ➡</button>
+    <div class="slider" id="spinHistory"></div>
+</div>
+
+<!-- RATING -->
+<div id="rating" class="hidden box">
+    <h2>Rate Your Experience ⭐</h2>
+
+    <button onclick="rate(1)">⭐</button>
+    <button onclick="rate(2)">⭐⭐</button>
+    <button onclick="rate(3)">⭐⭐⭐</button>
+    <button onclick="rate(4)">⭐⭐⭐⭐</button>
+    <button onclick="rate(5)">⭐⭐⭐⭐⭐</button>
+
+    <h3 id="ratingResult"></h3>
+
+    <button onclick="show('page1')">🔄 Restart</button>
+</div>
+
+<script>
+
+function show(id) {
+    let pages = ["page1","customize","options","food","movie","clothes","study","complicated","rating"];
+    pages.forEach(p => document.getElementById(p).classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+}
+
+function updateHistory(id, text) {
+    document.getElementById(id).innerHTML += "<p>" + text + "</p>";
+}
+
+function foodDecision() {
+    let mood = document.getElementById("foodMood").value;
+    let res = (mood === "Sad") ? "Pizza 🍕" : "Burger 🍔";
+    document.getElementById("foodResult").innerText = res;
+    updateHistory("foodHistory", res);
+}
+
+function movieDecision() {
+    let mood = document.getElementById("movieMood").value;
+    let res = (mood === "Happy") ? "Comedy 🎬" : "Drama ❤️";
+    document.getElementById("movieResult").innerText = res;
+    updateHistory("movieHistory", res);
+}
+
+function clothesDecision() {
+    let mood = document.getElementById("clothMood").value;
+    let weather = document.getElementById("weather").value;
+
+    let res = (weather === "Cold") ? "Jacket 🧥" :
+              (weather === "Rainy") ? "Raincoat ☔" :
+              "T-shirt 👕";
+
+    if (mood === "Happy") res += " (Bright Style 😎)";
+    else res += " (Comfort Style 🙂)";
+
+    document.getElementById("clothesResult").innerText = res;
+    updateHistory("clothesHistory", res);
+}
+
+function study() {
+    let subjects = document.getElementById("subjects").value.split(",");
+    let hours = document.getElementById("hours").value;
+
+    let per = Math.floor(hours / subjects.length);
+    let result = subjects.map(s => s.trim() + ": " + per + "h").join(" | ");
+
+    document.getElementById("studyResult").innerText = result;
+    updateHistory("studyHistory", result);
+}
+
+function spin() {
+    let area = document.getElementById("spinnerArea");
+    area.innerHTML = '<div class="spinner"></div>';
+
+    let options = ["Take a walk 🚶","Listen music 🎧","Eat something 🍔","Call friend 📞"];
+
+    setTimeout(() => {
+        let res = options[Math.floor(Math.random() * options.length)];
+        area.innerHTML = "";
+        document.getElementById("spinResult").innerText = res;
+        updateHistory("spinHistory", res);
+    }, 2000);
+}
+
+function rate(n) {
+    document.getElementById("ratingResult").innerText = "You rated: " + n + " ⭐";
+}
+
+</script>
+
+</body>
+</html>
